@@ -24,6 +24,5 @@ public class UserEntity {
     private String lastname;
     private String firstname;
     private LocalDate dob;
-    @OneToMany(mappedBy = "userEntity")
-    private Set<UserRoleEntity> roles;
+    private Set<String> roles;
 }

@@ -62,20 +62,18 @@ public class UserService {
 
         HashSet<String> roles = new HashSet<>();
         roles.add(Role.USER.name());
-        //newUser.setRoles(roles);
+        newUser.setRoles(roles);
 
         return userRepository.save(newUser);
     }
     public List<UserResponse> getUsers(){
         log.info("In method get Users");
-       // return userRepository.findAll().stream().map(userEntity -> userMapper.toUserResponse(userEntity)).toList();
-        return null;
+        return userRepository.findAll().stream().map(userEntity -> userMapper.toUserResponse(userEntity)).toList();
     }
 
     public UserResponse getUserById(String userid){
-       // return userMapper.toUserResponse(userRepository.findById(userid).orElseThrow(()->   // entity -> DTO
-           //     new RuntimeException("User not found"))
-        return null;
+        return userMapper.toUserResponse(userRepository.findById(userid).orElseThrow(()->   // entity -> DTO
+                new RuntimeException("User not found")));
     }
 
     public UserResponse getMyInfo(){
@@ -83,15 +81,13 @@ public class UserService {
         String name = context.getAuthentication().getName();
         UserEntity userEntity = userRepository.findByUsername(name).orElseThrow(() -> new AppException(ErrorCode.USER_EXISTED));
 
-       // return userMapper.toUserResponse(userEntity);   // entity -> DTO
-        return null;
+        return userMapper.toUserResponse(userEntity);   // entity -> DTO
     }
 
     public UserResponse updateUser(String userid, UserUpdateRequest userUpdateRequest){
         UserEntity existsing = userRepository.findById(userid).orElseThrow(() -> new RuntimeException("User not existed"));
         userMapper.updateUser(existsing, userUpdateRequest);
-       // return userMapper.toUserResponse(userRepository.save(existsing));
-        return null;
+        return userMapper.toUserResponse(userRepository.save(existsing));
     }
     public void deleteUser(String id){
         userRepository.deleteById(id);

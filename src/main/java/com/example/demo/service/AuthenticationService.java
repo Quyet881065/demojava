@@ -108,7 +108,7 @@ public class AuthenticationService {
         if(!CollectionUtils.isEmpty(userEntity.getRoles())){
             //kiem tra userEntity.getRoles() có rỗng hoặc null không.
             // CollectionUtils.isEmpty tra ve true neu collection la null -> dau ! -> if dsach role khong rong
-            //userEntity.getRoles().forEach(s-> stringJoiner.add(s));
+            userEntity.getRoles().forEach(s-> stringJoiner.add(s));
             // s -> stringJoiner.add(s): với mỗi phần tử s (một String role), nó sẽ gọi stringJoiner.add(s) để thêm vào StringJoiner.
         }
         return stringJoiner.toString();

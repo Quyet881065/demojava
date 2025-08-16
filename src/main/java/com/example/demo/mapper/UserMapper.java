@@ -14,7 +14,7 @@ import org.mapstruct.MappingTarget;
 // componentModel = "spring" : Nói với MapStruct rằng mapper này sẽ được quản lý bởi Spring IoC Container như một Spring Bean.
 public interface UserMapper {
     UserEntity toUser(UserRequest request); // DTO -> entity
-    //UserResponse toUserResponse(UserEntity userEntity);  // entity -> DTO
+    UserResponse toUserResponse(UserEntity userEntity);  // entity -> DTO
     void updateUser(@MappingTarget UserEntity userEntity, UserUpdateRequest userUpdateRequest);
     // userUpdateRequest -> userEntity
     // Annotation @MappingTarget báo cho MapStruct biết không tạo object mới,
