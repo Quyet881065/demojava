@@ -16,6 +16,7 @@ public class UserResponse {
     private String username;
     private String lastname;
     private String firstname;
+    private String password;
     private LocalDate dob;
-    private Set<String> roles;
+    private Set<RoleResponse> roles;
 }

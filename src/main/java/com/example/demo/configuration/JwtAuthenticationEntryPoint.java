@@ -6,8 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.stereotype.Component;
@@ -17,17 +16,23 @@ import java.io.IOException;
 // AuthenticationEntryPoint: được Spring Security gọi khi xảy ra AuthenticationException
 // trong filter chain (ví dụ: thiếu Bearer token, token hết hạn/sai chữ ký/không parse được).
 
-public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint {
+public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
     private final ObjectMapper objectMapper = new ObjectMapper();
     @Override
     public void commence(HttpServletRequest request, HttpServletResponse response, AuthenticationException authException) throws IOException, ServletException {
-        ApiResponse apiResponse = ApiResponse.builder()
-                .code(ErrorCode.UNAUTHENTICATION.getCode())
-                .message(ErrorCode.UNAUTHENTICATION.getMessage())
+        ErrorCode errorCode = ErrorCode.UNAUTHENTICATION;
+
+        response.setStatus(errorCode.getStatusCode().value());
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+
+        ApiResponse<?> apiResponse = ApiResponse.builder()
+                .code(errorCode.getCode())
+                .message(errorCode.getMessage())
                 .build();
 
-        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        response.setContentType("application/json");
+        ObjectMapper objectMapper = new ObjectMapper();
+
         response.getWriter().write(objectMapper.writeValueAsString(apiResponse));
+        response.flushBuffer();
     }
 }

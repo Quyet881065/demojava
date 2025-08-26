@@ -9,9 +9,6 @@ import com.example.demo.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.access.prepost.PostAuthorize;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -29,26 +26,24 @@ import java.util.List;
 // dùng để trao đổi dữ liệu giữa client và server qua giao thức HTTP
 @RequestMapping("/users")
 @RequiredArgsConstructor // tự động tạo constructor cho class với các field final
-public class UserController {
+public class   UserController {
     private final UserService userService;
     @PostMapping() //đây là một endpoit
-    ApiResponse<UserEntity> createUser(@RequestBody @Valid UserRequest request){
+    ApiResponse<UserResponse> createUser(@RequestBody @Valid UserRequest request){
         // @RequestBody trong Spring MVC là annotation dùng để ràng buộc dữ liệu từ body của HTTP request vào một đối tượng Java.
-        ApiResponse<UserEntity> apiResponse = new ApiResponse<>();
+        ApiResponse<UserResponse> apiResponse = new ApiResponse<>();
         apiResponse.setResult(userService.createUser(request));
         return apiResponse;
     }
 
     //@PreAuthorize("hasRole('ADMIN')") : dùng kiểm soát phân quyền ở mức method level security(phân quyền trực tiếp trên phương thức)
     // Vị trí kiểm tra: Trước khi phương thức được thực thi.
+    @PreAuthorize("hasAuthority('APPROVE_POST')")
     @GetMapping
     ApiResponse<List<UserResponse>> getUsers(){
-
        var authentication = SecurityContextHolder.getContext().getAuthentication();
-
        log.info("User name : {}" , authentication.getName());
        authentication.getAuthorities().forEach(grantedAuthority -> log.info(grantedAuthority.getAuthority()));
-
         return ApiResponse.<List<UserResponse>>builder()
                 .result(userService.getUsers())
                 .build();

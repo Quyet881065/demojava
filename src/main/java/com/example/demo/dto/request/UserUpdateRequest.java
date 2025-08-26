@@ -3,6 +3,7 @@ package com.example.demo.dto.request;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -10,8 +11,9 @@ import java.time.LocalDate;
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class UserUpdateRequest {
-     String password;
-     String lastname;
-     String firstname;
-     LocalDate dob;
+     private String password;
+     private String lastname;
+     private String firstname;
+     private LocalDate dob;
+     private List<String> roles;
 }

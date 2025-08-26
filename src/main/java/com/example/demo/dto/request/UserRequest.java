@@ -1,5 +1,6 @@
 package com.example.demo.dto.request;
 
+import com.example.demo.validator.DobConstraint;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 
@@ -17,5 +18,6 @@ public class UserRequest {
     private String password;
     private String lastname;
     private String firstname;
+    @DobConstraint(min = 17 , message = "INVALID_DOB")
     private LocalDate dob;
 }

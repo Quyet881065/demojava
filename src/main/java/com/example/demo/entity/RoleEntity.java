@@ -1,13 +1,13 @@
 package com.example.demo.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+import java.util.List;
 import java.util.Set;
 
-@Data
+@Getter
+@Setter
 @Entity //Đánh dấu một class là thực thể entity để ánh xạ một bảng trong csdl
 @Table(name = "roles")
 @AllArgsConstructor // tự động tạo constructor với tham số tương ứng với tất cả các fields trong class
@@ -15,13 +15,12 @@ import java.util.Set;
  // tu dong tao builder patter, giup tao doi tuong ngan gon
 public class RoleEntity {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
     private String description;
 
-    // Quan hệ OneToMany tới bảng trung gian
-    @OneToMany(mappedBy = "role")
-    private Set<RolePermissionEntity> rolePermissions;
+    @ManyToMany(fetch = FetchType.LAZY)
+     private List<PermissionEntity> permissions;
 
-    @OneToMany(mappedBy = "role")
-    private Set<UserRoleEntity> userRoles;
 }
